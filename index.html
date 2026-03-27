@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Aurora - Luxury Hotel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold-light: #f5d78e;
+            --gold-dark: #c9a84c;
+            --obsidian: #050508;
+            --platinum: #f5f5f5;
+            --glass-bg: rgba(15, 15, 20, 0.7);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--obsidian);
+            color: var(--platinum);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--obsidian);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-dark), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse-scale 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-scale {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Custom Cursor */
+        .cursor-gold {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="%23c9a84c" opacity="0.6"/><circle cx="10" cy="10" r="3" fill="%23f5d78e"/></svg>') 10 10, auto;
+        }
+
+        /* Typography */
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .heading-hero {
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .heading-section {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -1px;
+        }
+
+        /* Gradient Text Animation */
+        .gradient-text {
+            background: linear-gradient(90deg, var(--gold-light), var(--gold-dark), var(--gold-light));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease infinite;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(5, 5, 8, 0.8);
+            border-bottom: 1px solid rgba(197, 168, 76, 0.2);
+            transform: translateY(0);
+            transition: transform 0.3s ease, backdrop-filter 0.3s ease;
+        }
+
+        .navbar.hidden {
+            transform: translateY(-100%);
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .navbar-menu a {
+            color: var(--platinum);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold-dark));
+            transition: width 0.3s ease;
+        }
+
+        .navbar-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Particles Canvas */
+        #particleCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.1) 0%, var(--obsidian) 100%);
+            padding-top: 5rem;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 1000px;
+            padding: 2rem;
+        }
+
+        .hero-title {
+            margin-bottom: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(245, 245, 245, 0.8);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stat-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(197, 168, 76, 0.3);
+            padding: 2rem;
+            border-radius: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .stat-box:nth-child(2) { animation-delay: 0.1s; }
+        .stat-box:nth-child(3) { animation-delay: 0.2s; }
+        .stat-box:nth-child(4) { animation-delay: 0.3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(245, 245, 245, 0.7);
+            letter-spacing: 1px;
+        }
+
+        /* Parallax Elements */
+        .parallax-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            background-size: cover;
+            background-position: center;
+            transform: translateY(0);
+            z-index: 1;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(197, 168, 76, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(245, 215, 142, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(197, 168, 76, 0.8);
+            box-shadow: 0 0 30px rgba(197, 168, 76, 0.3), inset 0 0 20px rgba(245, 215, 142, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Rooms Section */
+        .rooms-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .room-card {
+            border-radius: 15px;
+            overflow: hidden;
+            background: var(--glass-bg);
+            border: 1px solid rgba(197, 168, 76, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .room-image-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(197, 168, 76, 0.2), rgba(245, 215, 142, 0.1));
+        }
+
+        .room-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .room-card:hover .room-image {
+            transform: scale(1.1);
+        }
+
+        .room-shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(245, 215, 142, 0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            90% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .room-card:hover .room-shimmer {
+            animation: shimmer 0.6s 1;
+        }
+
+        .room-content {
+            padding: 2rem;
+        }
+
+        .room-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+            color: var(--platinum);
+        }
+
+        .room-size {
+            color: rgba(245, 245, 245, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .amenities-icons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .amenity-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(197, 168, 76, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--gold-light);
+        }
+
+        .room-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .room-price span {
+            font-size: 1rem;
+            color: rgba(245, 245, 245, 0.6);
+        }
+
+        .reserve-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold-dark));
+            color: var(--obsidian);
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(197, 168, 76, 0.3);
+        }
+
+        .reserve-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .reserve-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(197, 168, 76, 0.5);
+        }
+
+        .reserve-btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .room-card:hover {
+            border-color: rgba(197, 168, 76, 0.8);
+            box-shadow: 0 0 30px rgba(197, 168, 76, 0.3);
+            transform: translateY(-10px) rotateX(2deg);
+        }
+
+        /* Amenities Section */
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .amenity-card {
+            background: var(--glass-bg);
+            border: 1px solid rgba(197, 168, 76, 0.3);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .amenity-icon-large {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .amenity-card:hover {
+            background: rgba(197, 168, 76, 0.1);
+            border-color: rgba(197, 168, 76, 0.8);
+            box-shadow: 0 0 30px rgba(197, 168, 76, 0.3);
+            transform: translateY(-10px);
+        }
+
+        .amenity-card:hover .amenity-icon-large {
+            filter: drop-shadow(0 0 15px rgba(197, 168, 76, 0.8));
+            transform: scale(1.2);
+        }
+
+        .amenity-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--platinum);
+        }
+
+        .amenity-description {
+            color: rgba(245, 245, 245, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Dining Section */
+        .dining-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dining-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 400px;
+            cursor: pointer;
+            group: 'dining';
+        }
+
+        .dining-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .dining-card:hover .dining-image {
+            transform: scale(1.1);
+        }
+
+        .dining-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 8, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .dining-card:hover .dining-overlay {
+            opacity: 1;
+        }
+
+        .dining-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+            color: var(--gold-light);
+        }
+
+        .michelin-star {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold-dark));
+            color: var(--obsidian);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(197, 168, 76, 0.3);
+            padding: 3rem;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-label {
+            position: absolute;
+            top: -20px;
+            left: 0;
+            font-size: 0.9rem;
+            color: rgba(197, 168, 76, 0.8);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(245, 245, 245, 0.05);
+            border: 1px solid rgba(197, 168, 76, 0.3);
+            border-radius: 8px;
+            color: var(--platinum);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input::placeholder,
+        .form-select {
+            color: rgba(245, 245, 245, 0.5);
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: rgba(197, 168, 76, 0.8);
+            background: rgba(197, 168, 76, 0.1);
+            box-shadow: 0 0 20px rgba(197, 168, 76, 0.3);
+        }
+
+        .form-group input[type="date"] {
+            color-scheme: dark;
+        }
+
+        .booking-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold-dark));
+            color: var(--obsidian);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(197, 168, 76, 0.3);
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .booking-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(197, 168, 76, 0.5);
+        }
+
+        .booking-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .booking-btn:hover::after {
+            left: 100%;
+        }
+
+        /* Testimonials Section */
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .testimonial-carousel {
+            position: relative;
+            background: var(--glass-bg);
+            border: 1px solid rgba(197, 168, 76, 0.3);
+            border-radius: 15px;
+            padding: 3rem;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .testimonial-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 3rem;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .testimonial-slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .testimonial-slide.prev {
+            transform: translateX(-100px);
+        }
+
+        .testimonial-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: rgba(245, 245, 245, 0.9);
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .testimonial-title {
+            color: rgba(245, 245, 245, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .star {
+            color: var(--gold-light);
+            font-size: 1.2rem;
+        }
+
+        .carousel-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .carousel-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(197, 168, 76, 0.5);
+            background: transparent;
+            color: var(--gold-light);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(197, 168, 76, 0.2);
+            border-color: rgba(197, 168, 76, 0.8);
+            transform: scale(1.1);
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 8, 0.6);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-zoom-icon {
+            font-size: 2rem;
+            color: var(--gold-light);
+            filter: drop-shadow(0 0 10px rgba(197, 168, 76, 0.8));
+        }
+
+        /* Awards Section */
+        .awards-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .award-item {
+            text-align: center;
+            background: var(--glass-bg);
+            border: 1px solid rgba(197, 168, 76, 0.3);
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .award-item:hover {
+            border-color: rgba(197, 168, 76, 0.8);
+            box-shadow: 0 0 30px rgba(197, 168, 76, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .award-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 10px rgba(197, 168, 76, 0.5));
+        }
+
+        .award-count {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .award-title {
+            color: rgba(245, 245, 245, 0.8);
+            margin-top: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-info {
+            background: var(--glass-bg);
+            border: 1px solid rgba(197, 168, 76, 0.3);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-label {
+            color: var(--gold-light);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-value {
+            color: var(--platinum);
+            font-size: 1.1rem;
+        }
+
+        .contact-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold-dark));
+            color: var(--obsidian);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            box-shadow: 0 0 20px rgba(197, 168, 76, 0.3);
+        }
+
+        .contact-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(197, 168, 76, 0.5);
+        }
+
+        .map-placeholder {
+            background: radial-gradient(ellipse at center, rgba(197, 168, 76, 0.15) 0%, var(--obsidian) 100%);
+            border: 1px solid rgba(197, 168, 76, 0.3);
+            border-radius: 15px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: rgba(245, 245, 245, 0.6);
+        }
+
+        /* Section Spacing */
+        section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: rgba(245, 245, 245, 0.6);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(5, 5, 8, 0.95);
+            border-top: 1px solid rgba(197, 168, 76, 0.2);
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column ul li a {
+            color: rgba(245, 245, 245, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--gold-light);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(197, 168, 76, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(197, 168, 76, 0.2);
+            border-color: rgba(197, 168, 76, 0.8);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(197, 168, 76, 0.2);
+            padding-top: 2rem;
+            color: rgba(245, 245, 245, 0.6);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold-dark));
+            color: var(--obsidian);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(197, 168, 76, 0.5);
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            font-weight: 600;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Scrollable Section */
+        @keyframes reveal-slide-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: reveal-slide-up 0.8s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .heading-hero {
+                font-size: 2.5rem;
+            }
+
+            .heading-section {
+                font-size: 2rem;
+            }
+
+            .navbar-menu {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .rooms-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+        }
+
+        /* Scroll animations appear */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tilt effect on mousemove */
+        .tilt-card {
+            transition: transform 0.1s ease;
+            transform-style: preserve-3d;
+        }
+    </style>
+</head>
+<body class="cursor-gold">
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader-logo">GRAND AURORA ✦</div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="navbar-logo">GRAND AURORA ✦</div>
+            <ul class="navbar-menu">
+                <li><a href="#rooms">ROOMS</a></li>
+                <li><a href="#amenities">AMENITIES</a></li>
+                <li><a href="#dining">DINING</a></li>
+                <li><a href="#booking">BOOK NOW</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero parallax-section" id="home">
+        <canvas id="particleCanvas"></canvas>
+        <div class="hero-content">
+            <h1 class="heading-hero gradient-text" id="heroTitle">WHERE LEGENDS STAY</h1>
+            <p class="hero-subtitle">Experience the epitome of luxury and sophistication</p>
+            
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number" data-target="500">0</div>
+                    <div class="stat-label">PREMIUM ROOMS</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" data-target="5">0</div>
+                    <div class="stat-label">★ RATING</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" data-target="20">0</div>
+                    <div class="stat-label">YEARS HERITAGE</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">AWARDS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="parallax-section">
+        <div class="section-title">
+            <h2 class="heading-section gradient-text">OUR SIGNATURE ROOMS</h2>
+            <p class="section-subtitle">Discover our collection of exceptionally designed suites</p>
+        </div>
+
+        <div class="rooms-container">
+            <!-- Classic Room -->
+            <div class="room-card tilt-card fade-in">
+                <div class="room-image-container">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&h=400&fit=crop" alt="Classic Room" class="room-image">
+                    <div class="room-shimmer"></div>
+                </div>
+                <div class="room-content">
+                    <h3 class="room-name">Classic Room</h3>
+                    <p class="room-size">150 m² | City View</p>
+                    <div class="amenities-icons">
+                        <div class="amenity-icon">🛏️</div>
+                        <div class="amenity-icon">🛁</div>
+                        <div class="amenity-icon">📱</div>
+                    </div>
+                    <div class="room-price">$150<span>/night</span></div>
+                    <button class="reserve-btn" onclick="showToast('Redirecting to Telegram...')">RESERVE NOW</button>
+                </div>
+            </div>
+
+            <!-- Deluxe Room -->
+            <div class="room-card tilt-card fade-in">
+                <div class="room-image-container">
+                    <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?w=600&h=400&fit=crop" alt="Deluxe Room" class="room-image">
+                    <div class="room-shimmer"></div>
+                </div>
+                <div class="room-content">
+                    <h3 class="room-name">Deluxe Room</h3>
+                    <p class="room-size">220 m² | Ocean View</p>
+                    <div class="amenities-icons">
+                        <div class="amenity-icon">🛏️</div>
+                        <div class="amenity-icon">🛁</div>
+                        <div class="amenity-icon">🎭</div>
+                    </div>
+                    <div class="room-price">$250<span>/night</span></div>
+                    <button class="reserve-btn" onclick="toTelegram()">RESERVE NOW</button>
+                </div>
+            </div>
+
+            <!-- Junior Suite -->
+            <div class="room-card tilt-card fade-in">
+                <div class="room-image-container">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&h=400&fit=crop" alt="Junior Suite" class="room-image">
+                    <div class="room-shimmer"></div>
+                </div>
+                <div class="room-content">
+                    <h3 class="room-name">Junior Suite</h3>
+                    <p class="room-size">280 m² | Panoramic View</p>
+                    <div class="amenities-icons">
+                        <div class="amenity-icon">🛏️</div>
+                        <div class="amenity-icon">🛁</div>
+                        <div class="amenity-icon">🍷</div>
+                    </div>
+                    <div class="room-price">$350<span>/night</span></div>
+                    <button class="reserve-btn" onclick="toTelegram()">RESERVE NOW</button>
+                </div>
+            </div>
+
+            <!-- Executive Suite -->
+            <div class="room-card tilt-card fade-in">
+                <div class="room-image-container">
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&h=400&fit=crop" alt="Executive Suite" class="room-image">
+                    <div class="room-shimmer"></div>
+                </div>
+                <div class="room-content">
+                    <h3 class="room-name">Executive Suite</h3>
+                    <p class="room-size">350 m² | Private Terrace</p>
+                    <div class="amenities-icons">
+                        <div class="amenity-icon">🛏️</div>
+                        <div class="amenity-icon">🛁</div>
+                        <div class="amenity-icon">💼</div>
+                    </div>
+                    <div class="room-price">$500<span>/night</span></div>
+                    <button class="reserve-btn" onclick="toTelegram()">RESERVE NOW</button>
+                </div>
+            </div>
+
+            <!-- Penthouse Suite -->
+            <div class="room-card tilt-card fade-in">
+                <div class="room-image-container">
+                    <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=600&h=400&fit=crop" alt="Penthouse Suite" class="room-image">
+                    <div class="room-shimmer"></div>
+                </div>
+                <div class="room-content">
+                    <h3 class="room-name">Penthouse Suite</h3>
+                    <p class="room-size">450 m² | 360° View</p>
+                    <div class="amenities-icons">
+                        <div class="amenity-icon">🛏️</div>
+                        <div class="amenity-icon">🛁</div>
+                        <div class="amenity-icon">⭐</div>
+                    </div>
+                    <div class="room-price">$1000<span>/night</span></div>
+                    <button class="reserve-btn" onclick="toTelegram()">RESERVE NOW</button>
+                </div>
+            </div>
+
+            <!-- Presidential Suite -->
+            <div class="room-card tilt-card fade-in">
+                <div class="room-image-container">
+                    <img src="https://images.unsplash.com/photo-1631049421450-348ccd7f8949?w=600&h=400&fit=crop" alt="Presidential Suite" class="room-image">
+                    <div class="room-shimmer"></div>
+                </div>
+                <div class="room-content">
+                    <h3 class="room-name">Presidential Suite</h3>
+                    <p class="room-size">550 m² | Royal Experience</p>
+                    <div class="amenities-icons">
+                        <div class="amenity-icon">👑</div>
+                        <div class="amenity-icon">🛁</div>
+                        <div class="amenity-icon">🎉</div>
+                    </div>
+                    <div class="room-price">$2000<span>/night</span></div>
+                    <button class="reserve-btn" onclick="toTelegram()">RESERVE NOW</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="parallax-section">
+        <div class="section-title">
+            <h2 class="heading-section gradient-text">WORLD-CLASS AMENITIES</h2>
+            <p class="section-subtitle">Indulge in our comprehensive collection of premium facilities</p>
+        </div>
+
+        <div class="amenities-grid">
+            <div class="amenity-card fade-in">
+                <div class="amenity-icon-large">🏊</div>
+                <h3 class="amenity-title">Infinity Pool</h3>
+                <p class="amenity-description">Olympic-sized infinity pool with panoramic ocean views and private cabanas</p>
+            </div>
+            <div class="amenity-card fade-in">
+                <div class="amenity-icon-large">🧘</div>
+                <h3 class="amenity-title">Spa & Wellness</h3>
+                <p class="amenity-description">Luxurious spa offering holistic treatments and therapeutic wellness programs</p>
+            </div>
+            <div class="amenity-card fade-in">
+                <div class="amenity-icon-large">🍽️</div>
+                <h3 class="amenity-title">Fine Dining</h3>
+                <p class="amenity-description">Michelin-starred restaurants featuring world-class culinary experiences</p>
+            </div>
+            <div class="amenity-card fade-in">
+                <div class="amenity-icon-large">💪</div>
+                <h3 class="amenity-title">Private Gym</h3>
+                <p class="amenity-description">State-of-the-art fitness center with personal trainers and advanced equipment</p>
+            </div>
+            <div class="amenity-card fade-in">
+                <div class="amenity-icon-large">🎩</div>
+                <h3 class="amenity-title">Butler Service</h3>
+                <p class="amenity-description">24/7 dedicated personal butler for all your needs and preferences</p>
+            </div>
+            <div class="amenity-card fade-in">
+                <div class="amenity-icon-large">🚁</div>
+                <h3 class="amenity-title">Helipad</h3>
+                <p class="amenity-description">Direct helicopter access for ultimate convenience and luxury travel</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dining Section -->
+    <section id="dining" class="parallax-section">
+        <div class="section-title">
+            <h2 class="heading-section gradient-text">EXQUISITE DINING</h2>
+            <p class="section-subtitle">Experience culinary excellence at our award-winning restaurants</p>
+        </div>
+
+        <div class="dining-container">
+            <div class="dining-card fade-in">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=400&fit=crop" alt="Aurora Restaurant" class="dining-image">
+                <div class="dining-overlay">
+                    <h3 class="dining-name">Aurora Restaurant</h3>
+                    <span class="michelin-star">⭐⭐⭐ MICHELIN</span>
+                    <p style="margin-top: 1rem; color: rgba(245, 245, 245, 0.8);">Contemporary French cuisine with Asian fusion elements</p>
+                </div>
+            </div>
+            <div class="dining-card fade-in">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=400&fit=crop" alt="Stellar Steakhouse" class="dining-image">
+                <div class="dining-overlay">
+                    <h3 class="dining-name">Stellar Steakhouse</h3>
+                    <span class="michelin-star">⭐⭐ MICHELIN</span>
+                    <p style="margin-top: 1rem; color: rgba(245, 245, 245, 0.8);">Prime cuts and wine pairings in an elegant atmosphere</p>
+                </div>
+            </div>
+            <div class="dining-card fade-in">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&h=400&fit=crop" alt="Sea Haven" class="dining-image">
+                <div class="dining-overlay">
+                    <h3 class="dining-name">Sea Haven</h3>
+                    <span class="michelin-star">⭐⭐⭐ MICHELIN</span>
+                    <p style="margin-top: 1rem; color: rgba(245, 245, 245, 0.8);">Fresh seafood specialties with Mediterranean influences</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="parallax-section">
+        <div class="section-title">
+            <h2 class="heading-section gradient-text">RESERVE YOUR STAY</h2>
+            <p class="section-subtitle">Choose your dates and experience luxury</p>
+        </div>
+
+        <form class="booking-form" onsubmit="handleBooking(event)">
+            <div class="form-group">
+                <label class="form-label">Check-In Date</label>
+                <input type="date" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Check-Out Date</label>
+                <input type="date" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Number of Guests</label>
+                <select class="form-select" required>
+                    <option value="">Select guests...</option>
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4+ Guests</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Room Type</label>
+                <select class="form-select" required>
+                    <option value="">Select room...</option>
+                    <option value="classic">Classic Room - $150/night</option>
+                    <option value="deluxe">Deluxe Room - $250/night</option>
+                    <option value="junior">Junior Suite - $350/night</option>
+                    <option value="executive">Executive Suite - $500/night</option>
+                    <option value="penthouse">Penthouse Suite - $1000/night</option>
+                    <option value="presidential">Presidential Suite - $2000/night</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Your Name</label>
+                <input type="text" class="form-input" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-input" placeholder="Enter your phone" required>
+            </div>
+            <button type="submit" class="booking-btn" style="margin-top: 2rem;">RESERVE NOW →</button>
+        </form>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="parallax-section">
+        <div class="section-title">
+            <h2 class="heading-section gradient-text">GUEST TESTIMONIALS</h2>
+            <p class="section-subtitle">Hear from our distinguished guests</p>
+        </div>
+
+        <div class="testimonials-container">
+            <div class="testimonial-carousel">
+                <div class="testimonial-slide active">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="testimonial-text">"Grand Aurora redefined luxury for me. Every detail was perfection. The personalized service, the exquisite dining, the stunning views—it's beyond words."</p>
+                    <div class="testimonial-author">Sofia Martinez</div>
+                    <div class="testimonial-title">Award-Winning Film Director</div>
+                </div>
+
+                <div class="testimonial-slide">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="testimonial-text">"I've stayed at the world's finest hotels, but Grand Aurora surpasses them all. The attention to detail, the world-class amenities, the impeccable staff—absolutely phenomenal."</p>
+                    <div class="testimonial-author">James Wellington</div>
+                    <div class="testimonial-title">International Business Magnate</div>
+                </div>
+
+                <div class="testimonial-slide">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="testimonial-text">"The Presidential Suite is a masterpiece. The spa experience alone was transformative. My family and I will definitely return. This is luxury at its finest."</p>
+                    <div class="testimonial-author">Priya Sharma</div>
+                    <div class="testimonial-title">Fashion & Lifestyle Icon</div>
+                </div>
+            </div>
+
+            <div class="carousel-controls">
+                <button class="carousel-btn" onclick="previousTestimonial()">❮</button>
+                <button class="carousel-btn" onclick="nextTestimonial()">❯</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="parallax-section">
+        <div class="section-title">
+            <h2 class="heading-section gradient-text">OUR GALLERY</h2>
+            <p class="section-subtitle">Visual tour of our luxurious spaces</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&h=400&fit=crop" alt="Lobby" class="gallery-image">
+                <div class="gallery-overlay">
+                    <div class="gallery-zoom-icon">🔍</div>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&h=400&fit=crop" alt="Swimming Pool" class="gallery-image">
+                <div class="gallery-overlay">
+                    <div class="gallery-zoom-icon">🔍</div>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=600&h=400&fit=crop" alt="Spa" class="gallery-image">
+                <div class="gallery-overlay">
+                    <div class="gallery-zoom-icon">🔍</div>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1549294413-26f195200c16?w=600&h=400&fit=crop" alt="Restaurant" class="gallery-image">
+                <div class="gallery-overlay">
+                    <div class="gallery-zoom-icon">🔍</div>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1561501900-3701fa6a0864?w=600&h=400&fit=crop" alt="Bedroom" class="gallery-image">
+                <div class="gallery-overlay">
+                    <div class="gallery-zoom-icon">🔍</div>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600&h=400&fit=crop" alt="Terrace" class="gallery-image">
+                <div class="gallery-overlay">
+                    <div class="gallery-zoom-icon">🔍</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section id="awards" class="parallax-section">
+        <div class="section-title">
+            <h2 class="heading-section gradient-text">AWARDS & RECOGNITION</h2>
+            <p class="section-subtitle">Celebrated for excellence and innovation</p>
+        </div>
+
+        <div class="awards-container">
+            <div class="award-item fade-in">
+                <div class="award-icon">🏆</div>
+                <div class="award-count counting" data-target="50">0</div>
+                <div class="award-title">International Awards</div>
+            </div>
+            <div class="award-item fade-in">
+                <div class="award-icon">⭐</div>
+                <div class="award-count counting" data-target="23">0</div>
+                <div class="award-title">Michelin Stars</div>
+            </div>
+            <div class="award-item fade-in">
+                <div class="award-icon">👑</div>
+                <div class="award-count counting" data-target="98">0</div>
+                <div class="award-title">Customer Satisfaction %</div>
+            </div>
+            <div class="award-item fade-in">
+                <div class="award-icon">🌟</div>
+                <div class="award-count counting" data-target="5">0</div>
+                <div class="award-title">5-Star Ratings</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="parallax-section">
+        <div class="section-title">
+            <h2 class="heading-section gradient-text">CONTACT US</h2>
+            <p class="section-subtitle">Get in touch with our concierge team</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-label">📍 ADDRESS</div>
+                    <div class="contact-value">123 Luxury Boulevard, Paradise City, PC 12345</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">📞 PHONE</div>
+                    <div class="contact-value">+1 (555) 123-4567</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">📧 EMAIL</div>
+                    <div class="contact-value">reservations@grandaurora.com</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">🕐 HOURS</div>
+                    <div class="contact-value">24/7 Concierge Service</div>
+                </div>
+                <a href="https://t.me/shamson05" target="_blank" class="contact-button">CONTACT ON TELEGRAM</a>
+            </div>
+
+            <div class="map-placeholder">
+                🗺️ Interactive Map Coming Soon
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Grand Aurora</h3>
+                    <p style="color: rgba(245, 245, 245, 0.6); font-size: 0.9rem;">Luxury redefined. Excellence perfected. Memories created.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#rooms">Rooms</a></li>
+                        <li><a href="#amenities">Amenities</a></li>
+                        <li><a href="#dining">Dining</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#booking">Book Now</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                        <li><a href="#">Corporate Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="https://t.me/shamson05" target="_blank" class="social-link">📱</a>
+                        <a href="https://t.me/shamson05" target="_blank" class="social-link">📸</a>
+                        <a href="https://t.me/shamson05" target="_blank" class="social-link">🎬</a>
+                        <a href="https://t.me/shamson05" target="_blank" class="social-link">🐦</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Grand Aurora Luxury Hotel. All rights reserved. | <a href="#" style="color: var(--gold-light); text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: var(--gold-light); text-decoration: none;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== PARTICLE SYSTEM =====
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.color = Math.random() > 0.5 ? '#f5d78e' : '#c9a84c';
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.opacity -= 0.001;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        let particles = [];
+        for (let i = 0; i < 100; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+
+                if (particles[i].opacity <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            if (particles.length < 100) {
+                particles.push(new Particle());
+            }
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // ===== LOADING SCREEN =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                loadingScreen.classList.add('hidden');
+            }, 2000);
+        });
+
+        // ===== NUMBER COUNTERS =====
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            
+            const counter = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(counter);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        }
+
+        function startCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                animateCounter(counter, target);
+            });
+        }
+
+        // Start counters on scroll
+        window.addEventListener('scroll', () => {
+            const heroSection = document.querySelector('.hero');
+            if (heroSection.getBoundingClientRect().top < window.innerHeight) {
+                if (!window.countersStarted) {
+                    startCounters();
+                    window.countersStarted = true;
+                }
+            }
+        });
+
+        // Award counters
+        function initAwardCounters() {
+            const awardCounters = document.querySelectorAll('.counting');
+            awardCounters.forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                let current = 0;
+                const increment = target / 50;
+                
+                const counterInterval = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(counterInterval);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 30);
+            });
+        }
+
+        // ===== NAVBAR HIDE/SHOW ON SCROLL =====
+        let lastScrollTop = 0;
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (scrollTop > lastScrollTop) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+
+        // ===== SCROLL REVEAL ANIMATIONS =====
+        const revealElements = document.querySelectorAll('.fade-in');
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Award counters on scroll
+        let awardCountersStarted = false;
+        const awardsSection = document.getElementById('awards');
+        window.addEventListener('scroll', () => {
+            if (awardsSection && awardsSection.getBoundingClientRect().top < window.innerHeight && !awardCountersStarted) {
+                initAwardCounters();
+                awardCountersStarted = true;
+            }
+        });
+
+        // ===== PARALLAX EFFECT =====
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxBg = document.querySelectorAll('.parallax-bg');
+            parallaxBg.forEach(element => {
+                element.style.transform = `translateY(${scrolled * 0.5}px)`;
+            });
+        });
+
+        // ===== 3D TILT EFFECT ON MOUSE MOVE =====
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const rotateX = ((y - rect.height / 2) / rect.height) * 10;
+                const rotateY = ((x - rect.width / 2) / rect.width) * -10;
+
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateX(0) rotateY(0) translateZ(0)';
+            });
+        });
+
+        // ===== TESTIMONIALS CAROUSEL =====
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial-slide');
+
+        function showTestimonial(n) {
+            testimonials.forEach(slide => {
+                slide.classList.remove('active', 'prev');
+            });
+            testimonials[n].classList.add('active');
+        }
+
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }
+
+        function previousTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }
+
+        // ===== BOOKING FORM =====
+        function handleBooking(event) {
+            event.preventDefault();
+            showToast('Booking submitted! Redirecting to Telegram...');
+            setTimeout(() => {
+                window.open('https://t.me/shamson05', '_blank');
+            }, 1500);
+        }
+
+        // ===== TELEGRAM REDIRECT =====
+        function toTelegram() {
+            window.open('https://t.me/shamson05', '_blank');
+        }
+
+        // ===== TOAST NOTIFICATION =====
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Smooth scroll for navbar links
+        document.querySelectorAll('.navbar-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navbar.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
